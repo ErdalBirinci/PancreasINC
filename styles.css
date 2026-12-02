@@ -107,17 +107,20 @@ button { font: inherit; color: inherit; }
 }
 
 .brand__manual {
-  margin-bottom: 5px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 2px;
   font-family: var(--type);
   font-size: 10px;
   letter-spacing: .16em;
   text-transform: uppercase;
   color: var(--ink);
-  text-decoration: none;
-  border-bottom: 2px solid var(--ink);
-  padding-bottom: 1px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
-.brand__manual:hover { color: var(--red); border-color: var(--red); }
+.brand__manual:hover { color: var(--red); }
 
 .chips { display: flex; gap: 8px; flex-wrap: wrap; }
 
