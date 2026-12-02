@@ -1,0 +1,10 @@
+{
+  "name": "pancreas-inc",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pancreas Inc. — Manual Pancreas Division. A satirical resource-management game with a pure JS state machine and an SVG comic-book interface.",
+  "scripts": {
+    "start": "python -m http.server 8787 --bind 127.0.0.1"
+  }
+}

@@ -1,0 +1,9 @@
+# Freebuff workspace state
+.freebuff/
+
+# Local deployment staging (GitHub Pages serves the repository root)
+dist/
+
+# OS cruft
+.DS_Store
+Thumbs.db

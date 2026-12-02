@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pancreas Inc. is a satirical resource-management game about running a pancreas by hand: fourteen days, four budgets, three departments and a cake problem HR refuses to acknowledge.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pancreas Inc.">
+<meta property="og:title" content="Pancreas Inc. — The Manual Pancreas Division">
+<meta property="og:description" content="A satirical resource-management game about running a pancreas by hand. Fourteen days, four budgets, three departments, zero installs.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pancreas Inc. — The automated line is dead. You are the line now.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pancreas Inc. — The Manual Pancreas Division">
+<meta name="twitter:description" content="A satirical resource-management game about running a pancreas by hand. Fourteen days, four budgets, three departments, zero installs.">
+<meta name="twitter:image" content="assets/og.png">
+<meta name="theme-color" content="#fbf8f0">
+<script>
+  /* Old seed links pointed at the game root; keep them working now that the manual lives here. */
+  if (location.hash.indexOf('#seed=') === 0) location.replace('play.html' + location.hash);
+</script>
+<title>Pancreas Inc. — The Manual Pancreas Division</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffc63c'/%3E%3Cpath d='M12 40c-2-12 6-20 16-17 9 3 13 9 20 13 8 5 5 14-5 11-9-3-15-5-21-3-6 2-9-1-10-4z' fill='%23f2a2b8' stroke='%2314110f' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='29' r='2.6' fill='%2314110f'/%3E%3Ccircle cx='36' cy='26' r='2.6' fill='%2314110f'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/special-elite.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap site-head__in">
+    <a class="wordmark" href="index.html">PANCREAS <em>INC.</em></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#game">The game</a>
+      <a href="#shift">A shift</a>
+      <a href="#systems">Systems</a>
+      <a href="#crises">Crises</a>
+      <a href="#score">Score</a>
+      <a href="#tech">Under the hood</a>
+    </nav>
+    <a class="btn btn--ink btn--sm" href="play.html">Play <span class="head-play__more">the game</span> <span class="btn__arrow" aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero__grid">
+        <div>
+          <p class="eyebrow">Manual Pancreas Division · A browser game</p>
+          <h1>
+            The automated line is dead.
+            <span>You are the line now.</span>
+          </h1>
+          <p class="lede">
+            Pancreas Inc. is a satirical resource-management game about keeping a factory alive
+            with the one organ that never asked for the job. Fourteen working days, four budgets,
+            three departments and a cake problem HR refuses to acknowledge.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--ink" href="play.html">Clock in — play the game <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="#shift">See how a shift works</a>
+          </div>
+          <div class="hero__meta">
+            <span>No installs</span>
+            <span>No account</span>
+            <span>A new shift every day</span>
+          </div>
+        </div>
+
+        <figure class="shift-card" aria-label="A sample shift report: day one of fourteen, blood glucose 118, stable">
+          <div class="shift-card__top">
+            <span>Shift report</span>
+            <span class="shift-card__day">Day 1 / 14</span>
+          </div>
+          <div class="shift-card__art" data-art="hero"></div>
+          <div class="shift-card__foot">
+            <div>
+              <div class="bg-num">118</div>
+              <div class="bg-unit">mg/dL · blood glucose</div>
+            </div>
+            <span class="status-pill">Stable</span>
+            <div class="glucose-track" aria-hidden="true"><i></i></div>
+            <div class="glucose-scale" aria-hidden="true"><span>40</span><span>In range</span><span>400</span></div>
+          </div>
+        </figure>
+      </div>
+
+      <div class="facts">
+        <div class="facts__grid">
+          <div class="fact"><div class="fact__n">14</div><div class="fact__l">Working days</div></div>
+          <div class="fact"><div class="fact__n">3</div><div class="fact__l">Departments</div></div>
+          <div class="fact"><div class="fact__n">5</div><div class="fact__l">Resources</div></div>
+          <div class="fact"><div class="fact__n">0</div><div class="fact__l">Dependencies</div></div>
+        </div>
+      </div>
+
+      <nav class="chapters" aria-label="Manual chapters">
+        <a href="#game"><b>01</b>Premise</a>
+        <a href="#shift"><b>02</b>The loop</a>
+        <a href="#inside"><b>02c</b>Inside</a>
+        <a href="#systems"><b>03</b>Systems</a>
+        <a href="#crises"><b>04</b>Crises</a>
+        <a href="#upgrades"><b>05</b>Petty cash</a>
+        <a href="#score"><b>06</b>Score</a>
+        <a href="#tech"><b>07</b>Under the hood</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section" id="game">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="section__kicker"><b>01</b>The premise</p>
+          <h2>A management game where the machinery is you.</h2>
+        </div>
+        <p class="section__intro">
+          The beta cells have been made redundant. The factory still has to run. You are the manual
+          pancreas: approve production, answer the office, and let metabolism settle the bill every
+          evening. The tone is deadpan corporate satire; the interface is hand-drawn comic panels.
+        </p>
+      </div>
+
+      <div class="about">
+        <div class="panel about__text">
+          <p>
+            Every day starts cold. You pick <strong>one production order</strong> — insulin, glucagon or
+            maintenance — then a card arrives: a cake in the break room, an auditor with a folder, a
+            sprint review that will not end. You choose one of three responses, and the body does the
+            accounting.
+          </p>
+          <p>
+            Resources drain, glucose drifts, departments wear down. Cross the wrong line and the deck is
+            interrupted by a <strong>Code Red</strong>. Let a department reach zero and the board grants
+            one final warning — exactly one, for the whole quarter.
+          </p>
+          <p>
+            Survive fourteen days and the board approves a small plaque and no budget increase. That is
+            the win condition. It is also the joke.
+          </p>
+        </div>
+        <aside class="panel quote">
+          <p>“You have four budgets, three departments, fourteen working days, and a cake problem HR refuses to acknowledge.”</p>
+          <div class="quote__art" data-art="cake"></div>
+          <footer>From the original shift briefing</footer>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="shift">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="section__kicker"><b>02</b>The loop</p>
+          <h2>One shift. Three decisions.</h2>
+        </div>
+        <p class="section__intro">
+          A day is deliberately small: choose the line, read the card, pick a response. The
+          consequences are not small — metabolism recalculates everything before the next morning.
+        </p>
+      </div>
+
+      <div class="steps">
+        <article class="panel step">
+          <span class="step__n">1</span>
+          <h3>Set the line</h3>
+          <p>
+            Crank insulin, crank glucagon, or run maintenance. A line cranked twice in a row wears
+            out and yields less; maintenance resets both lines. An all-nighter buys both lines at
+            once, twice per quarter — if your cortisol can take it.
+          </p>
+          <div class="step__art" data-plan="insulin"></div>
+          <span class="step__tag">Order · +20 insulin, −7 glucagon, +3 cortisol</span>
+        </article>
+        <article class="panel step">
+          <span class="step__n">2</span>
+          <h3>Face the card</h3>
+          <p>
+            Each card offers three responses with their effects written on them. Anything you cannot
+            pay for is locked. The CGM upgrade adds a forecast: the glucose each option would leave
+            you with before you commit.
+          </p>
+          <div class="step__art" data-art="folder"></div>
+          <span class="step__tag">Response · 3 options, costs visible</span>
+        </article>
+        <article class="panel step">
+          <span class="step__n">3</span>
+          <h3>Let the body balance the books</h3>
+          <p>
+            Metabolism adds drift, drains insulin and glucagon, raises adrenaline, clears cortisol
+            and wears departments down. Departments lose ground fastest when glucose is far from
+            125 mg/dL — calm days are cheap, dramatic days are not.
+          </p>
+          <div class="step__art" data-art="crisisLow"></div>
+            <span class="step__tag">Nightly · drift, drain, wear</span>
+        </article>
+      </div>
+
+      <div class="panel demo">
+        <div class="demo__copy">
+          <p class="section__kicker"><b>02b</b>One card, no stakes</p>
+          <h3>Try a card.</h3>
+          <p>
+            This is a real card from the deck, with its authored effects scaled the way the game
+            scales them. Pick a response and watch the glucose line move. No metabolism, no
+            emergencies, no consequences — the actual game is one click away.
+          </p>
+          <p class="demo__hint">Pick another response to compare.</p>
+        </div>
+        <div class="demo__card">
+          <div class="demo__top"><span>Floor 4 — break room</span><span>Card 01 · today's deck</span></div>
+          <h4>Surprise birthday cake</h4>
+          <p class="demo__narration">
+            A cake has appeared in the break room with your name on it. You have never met the person
+            who organized this. She is watching you from behind the printer.
+          </p>
+          <div class="demo__opts" role="group" aria-label="Choose a response">
+            <button class="demo__opt" type="button" data-bg="52" data-mood="5" data-result="You said &quot;just a small one&quot; three times. The cake disagreed.">
+              <span>Eat a slice. Be a team player.</span><em>BG +52 · Mood +5 · INS −10</em>
+            </button>
+            <button class="demo__opt" type="button" data-bg="16" data-mood="2" data-result="You did arithmetic at a party. Everyone was uncomfortable. Glucose was fine.">
+              <span>Bolus for it like a professional.</span><em>INS −20 · BG +16 · Mood +2</em>
+            </button>
+            <button class="demo__opt" type="button" data-bg="-4" data-mood="-5" data-result="You are now the person who does not eat cake. This is a permanent identity.">
+              <span>Decline. “I'm good, thanks.”</span><em>Mood −5 · BG −4 · COR +2</em>
+            </button>
+          </div>
+          <p class="demo__result" id="demoResult" role="status" aria-live="polite">BG 118 · Mood 70. Pick a response.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="inside">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="section__kicker"><b>02c</b>Inside the game</p>
+          <h2>Hand-drawn panels. Real decisions.</h2>
+        </div>
+        <p class="section__intro">
+          No mockups: these are screenshots of the game running from static files. Comic panels,
+          printed labels, and a mascot who has read the job description and has concerns.
+        </p>
+      </div>
+
+      <div class="shots">
+        <figure class="shot">
+          <div class="shot__frame">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="assets/shots/title.jpg" width="985" height="1000" loading="lazy"
+                 alt="The Pancreas Inc. title screen: the masthead, the line 'The automated line is dead. You are the line now.' and a pink pancreas mascot in a tie.">
+          </div>
+          <figcaption>01 · Cover — clock in, no account</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot__frame">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="assets/shots/board.jpg" width="985" height="1000" loading="lazy"
+                 alt="A day in progress: day 1 of 14, share price €54, status stable, and the production orders for insulin, glucagon and maintenance.">
+          </div>
+          <figcaption>02 · The line — day 1 of 14, €54</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot__frame">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="assets/shots/card.jpg" width="985" height="1000" loading="lazy"
+                 alt="The Payday at the Bakery card, with three priced responses and the mascot commenting in a speech bubble.">
+          </div>
+          <figcaption>03 · A card — every cost is printed</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="systems">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="section__kicker"><b>03</b>The systems</p>
+          <h2>Four numbers, one organ, no margin.</h2>
+        </div>
+        <p class="section__intro">
+          Every panel on the screen is a budget you can overspend. Glucose is the one that files a
+          complaint immediately.
+        </p>
+      </div>
+
+      <div class="systems">
+        <div class="panel glucose-panel">
+          <h3>Blood glucose, 40–400</h3>
+          <p>
+            The working band is 70–180 mg/dL. Inside it, departments recover a little and the share
+            price likes you. Outside it, drift compounds and stress starts eating the staff.
+          </p>
+          <div class="zone-bar" role="img" aria-label="Glucose scale: 40 to 400, with 70 to 180 in range">
+            <span class="z1"></span><span class="z2"></span><span class="z3"></span><span class="z4"></span><span class="z5"></span>
+          </div>
+          <div class="zone-labels"><span>40</span><span>70</span><span>180</span><span>300</span><span>400</span></div>
+          <div class="zone-notes">
+            <div class="zone-note"><b>Below 60</b><span>Code Red: hypoglycemia</span></div>
+            <div class="zone-note"><b>70 – 180</b><span>In range · departments recover</span></div>
+            <div class="zone-note"><b>Above 300</b><span>Code Red: hyperglycemia</span></div>
+          </div>
+          <p style="margin-top:16px">
+            Hitting 40 or 400 is not a warning. It is an ending: you pass out, or facilities informs
+            the board that the factory has “achieved syrup”.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div style="padding:24px 24px 4px"><h3>Five budgets</h3></div>
+          <div class="resources">
+            <div class="res-row">
+              <span class="res-row__icon" data-res="insulin"></span>
+              <div><b>Insulin</b><small>Lowers glucose drift. The main line you crank.</small></div>
+              <span class="res-row__key">INS</span>
+            </div>
+            <div class="res-row">
+              <span class="res-row__icon" data-res="glucagon"></span>
+              <div><b>Glucagon</b><small>Raises glucose. Also the emergency injection.</small></div>
+              <span class="res-row__key">GLU</span>
+            </div>
+            <div class="res-row">
+              <span class="res-row__icon" data-res="adrenaline"></span>
+              <div><b>Adrenaline</b><small>Rises every day; empty tanks hurt mood.</small></div>
+              <span class="res-row__key">ADR</span>
+            </div>
+            <div class="res-row">
+              <span class="res-row__icon" data-res="cortisol"></span>
+              <div><b>Cortisol</b><small>Stress. High cortisol adds drift and damages departments.</small></div>
+              <span class="res-row__key">COR</span>
+            </div>
+            <div class="res-row">
+              <span class="res-row__icon" data-res="budget"></span>
+              <div><b>Budget</b><small>Petty cash. Buys permanent upgrades, not points.</small></div>
+              <span class="res-row__key">BUDGET</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="depts">
+        <article class="panel dept">
+          <span class="dept__face" data-face="brain" data-value="74"></span>
+          <div><h4>Brain</h4><p>Executive function. At zero, the line runs backwards for a day before anyone notices.</p></div>
+        </article>
+        <article class="panel dept">
+          <span class="dept__face" data-face="muscles" data-value="72"></span>
+          <div><h4>Muscles</h4><p>Lifting, carrying, stairs. At zero, the remaining staff decline to carry anything, including the company.</p></div>
+        </article>
+        <article class="panel dept">
+          <span class="dept__face" data-face="mood" data-value="70"></span>
+          <div><h4>Mood</h4><p>Atmosphere. At zero it is described as “fine, I guess”, which the board classifies as catastrophic.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="crises">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="section__kicker"><b>04</b>Failure modes</p>
+          <h2>When the body interrupts the meeting.</h2>
+        </div>
+        <p class="section__intro">
+          Emergencies are not cards you can decline. They interrupt the deck, replace the day and
+          ask what you are going to do about it right now.
+        </p>
+      </div>
+
+      <div class="crises">
+        <article class="panel crisis">
+          <div class="crisis__art" data-art="crisisLow"></div>
+          <div class="crisis__body">
+            <span class="crisis__tag">BG below 60</span>
+            <h3>Code Red: hypoglycemia</h3>
+            <p>
+              Protocol 15/15. Your vision has opinions, the room is performing a slow barrel roll,
+              and the floor is noticeably closer than it was.
+            </p>
+            <ul>
+              <li>Fifteen grams of fast carbs — the reliable option.</li>
+              <li>A glucagon injection — effective, unpleasant, −25 glucagon.</li>
+              <li>Wait it out — the option that ends runs.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="panel crisis">
+          <div class="crisis__art" data-art="crisisHigh"></div>
+          <div class="crisis__body">
+            <span class="crisis__tag">BG above 300</span>
+            <h3>Code Red: hyperglycemia</h3>
+            <p>
+              Your blood has the consistency of syrup, your kidneys are writing a complaint, and
+              your breath smells faintly of fruit. The deck stops until you act.
+            </p>
+            <ul>
+              <li>Aggressive correction bolus — −30 insulin, −90 glucose.</li>
+              <li>Walk it off — twenty laps around the floor.</li>
+              <li>Water and hope — hydration is not a treatment plan.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="panel warning-strip">
+        <span class="warning-strip__badge">One per quarter</span>
+        <p>
+          <b>Departments get a single warning.</b> The first one to reach zero is pulled back to 8 and
+          the board sends its one and only warning card. The second zero is the end of your employment,
+          and the deck moves on without you.
+        </p>
+        <span class="warning-strip__note">Warn credits: 1</span>
+      </div>
+
+      <div class="seed-demo">
+        <div>
+          <span class="seed-demo__k">See it instead of reading it</span>
+          <p>Two seeded runs, no dates to wait for: the same deck the board uses.</p>
+        </div>
+        <div class="seed-demo__links">
+          <a class="btn btn--ghost btn--sm" href="play.html#seed=20261201">Day 13: the near-collapse →</a>
+          <a class="btn btn--ghost btn--sm" href="play.html#seed=20261203">Day 14: the hypo emergency →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="upgrades">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="section__kicker"><b>05</b>Petty cash</p>
+          <h2>Spend the budget. It is not a score.</h2>
+        </div>
+        <p class="section__intro">
+          Five permanent upgrades, bought once with petty cash. They do not raise the share price
+          directly; they change how the next ten days go.
+        </p>
+      </div>
+
+      <div class="panel upgrades">
+        <div class="upgrades__head"><span>Upgrade</span><span>Effect</span><span>Cost</span></div>
+        <div class="upgrade-row">
+          <div class="upgrade-row__name">Espresso machine<span>Bribery, in bean form</span></div>
+          <div class="upgrade-row__effect">+1 Mood every day</div>
+          <div class="upgrade-row__cost">€18</div>
+        </div>
+        <div class="upgrade-row">
+          <div class="upgrade-row__name">CGM upgrade<span>A sensor and a spreadsheet</span></div>
+          <div class="upgrade-row__effect">Every option shows the glucose it leaves you with</div>
+          <div class="upgrade-row__cost">€22</div>
+        </div>
+        <div class="upgrade-row">
+          <div class="upgrade-row__name">Unpaid intern<span>Technically a coffee machine</span></div>
+          <div class="upgrade-row__effect">Crank orders yield +6</div>
+          <div class="upgrade-row__cost">€20</div>
+        </div>
+        <div class="upgrade-row">
+          <div class="upgrade-row__name">Discipline coach<span>Boundaries, at scale</span></div>
+          <div class="upgrade-row__effect">Cortisol clears 3 faster each day</div>
+          <div class="upgrade-row__cost">€16</div>
+        </div>
+        <div class="upgrade-row">
+          <div class="upgrade-row__name">Gym membership<span>Paid annually, used twice</span></div>
+          <div class="upgrade-row__effect">+1 Muscle every day</div>
+          <div class="upgrade-row__cost">€14</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="score">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="section__kicker"><b>06</b>The scoreboard</p>
+          <h2>A share price for a company that cannot be saved.</h2>
+        </div>
+        <p class="section__intro">
+          Everything you did lands in one number at the end. The board grades it, says something
+          ominous, and offers you the same job again.
+        </p>
+      </div>
+
+      <div class="score">
+        <div class="panel score__main">
+          <h3>Share price</h3>
+          <p>
+            Department averages, glucose in range, leftover budget and resources, cortisol, and how
+            long you lasted — all weighted into a 1–99 share price.
+          </p>
+          <div class="formula">
+            26 + (avg dept − 60) × 1.35 + 7 if in range<br>
+            + budget × 0.25 + stock × 0.08 − cortisol × 0.4 + days × 0.6
+          </div>
+          <div class="grades" role="list" aria-label="Grades from S to D">
+            <div class="grade" role="listitem"><b>S</b><span>88+</span></div>
+            <div class="grade" role="listitem"><b>A</b><span>74+</span></div>
+            <div class="grade" role="listitem"><b>B</b><span>60+</span></div>
+            <div class="grade" role="listitem"><b>C</b><span>46+</span></div>
+            <div class="grade" role="listitem"><b>D</b><span>below 46</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div style="padding:24px 26px 14px"><h3>Six ways the quarter ends</h3></div>
+          <div class="endings">
+            <div class="ending ending--good"><b>Quarter survived</b><span>Fourteen days, plaque approved, budget unchanged.</span></div>
+            <div class="ending ending--bad"><b>You passed out</b><span>Glucose fell below 40. Found in the supply closet.</span></div>
+            <div class="ending ending--bad"><b>DKA event</b><span>Glucose cleared 400. Facilities calls it “syrup”.</span></div>
+            <div class="ending ending--bad"><b>Fired: brain</b><span>The department left with the good chairs.</span></div>
+            <div class="ending ending--bad"><b>Fired: muscles</b><span>Walked out citing unpaid lifting.</span></div>
+            <div class="ending ending--bad"><b>Fired: mood</b><span>Dissolved. Atmosphere classified as catastrophic.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="panel calculator" aria-labelledby="calcTitle">
+        <div class="calculator__head">
+          <div>
+            <p class="section__kicker"><b>06b</b>Try the maths</p>
+            <h3 id="calcTitle">What would your quarter be worth?</h3>
+            <p>Six inputs, the board's own weights, no upgrades and no mercy. Drag anything.</p>
+          </div>
+          <div class="calculator__out" role="status" aria-live="polite">
+            <span>Share price</span>
+            <strong id="calcPrice">€52</strong>
+            <em id="calcGrade">C</em>
+          </div>
+        </div>
+        <div class="calculator__grid">
+          <label class="calc-field" for="calcDept">
+            <span class="calc-field__k">Avg department <output id="calcDeptOut" for="calcDept">70</output></span>
+            <input id="calcDept" type="range" min="0" max="100" step="1" value="70">
+          </label>
+          <label class="calc-field" for="calcBudget">
+            <span class="calc-field__k">Leftover budget <output id="calcBudgetOut" for="calcBudget">12</output></span>
+            <input id="calcBudget" type="range" min="0" max="100" step="1" value="12">
+          </label>
+          <label class="calc-field" for="calcStock">
+            <span class="calc-field__k">Stock (INS + GLU + ADR) <output id="calcStockOut" for="calcStock">80</output></span>
+            <input id="calcStock" type="range" min="0" max="300" step="1" value="80">
+          </label>
+          <label class="calc-field" for="calcCortisol">
+            <span class="calc-field__k">Cortisol <output id="calcCortisolOut" for="calcCortisol">30</output></span>
+            <input id="calcCortisol" type="range" min="0" max="100" step="1" value="30">
+          </label>
+          <label class="calc-field" for="calcDays">
+            <span class="calc-field__k">Days lasted <output id="calcDaysOut" for="calcDays">14</output></span>
+            <input id="calcDays" type="range" min="1" max="14" step="1" value="14">
+          </label>
+          <label class="calc-check"><input id="calcBand" type="checkbox" checked> Glucose ended in range (70–180)</label>
+        </div>
+        <p class="calculator__note">Formula: 26 + (avg dept − 60) × 1.35 + 7 in range + budget × 0.25 + stock × 0.08 − cortisol × 0.4 + days × 0.6</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="section" id="tech">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="section__kicker"><b>07</b>Under the hood</p>
+          <h2>A whole game as one pure function.</h2>
+        </div>
+        <p class="section__intro">
+          The state machine is a reducer with no DOM, no timers and no side effects. The interface is
+          strings and hand-drawn SVG. Everything runs from static files — no build step, no framework.
+        </p>
+      </div>
+
+      <div class="tech">
+        <div class="panel code-card">
+          <div class="code-card__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <pre tabindex="0" role="region" aria-label="Code sample: the reducer switch"><code><span class="c">// state.js — the game, as a pure state machine</span>
+<span class="k">export function</span> reduce(state, action) {
+  <span class="k">switch</span> (action.type) {
+    <span class="k">case</span> <span class="s">'START'</span>:  <span class="c">// fresh quarter</span>
+    <span class="k">case</span> <span class="s">'PLAN'</span>:   <span class="c">// order + card</span>
+    <span class="k">case</span> <span class="s">'PICK'</span>:   <span class="c">// effects, metabolism,</span>
+                     <span class="c">// warnings, endings</span>
+    <span class="k">case</span> <span class="s">'BUY'</span>:    <span class="c">// petty cash</span>
+    <span class="k">case</span> <span class="s">'RESTART'</span>: <span class="c">// same job, new seed</span>
+  }
+  <span class="k">return</span> state; <span class="c">// invalid actions change nothing</span>
+}</code></pre>
+        </div>
+
+        <div class="panel tech__list">
+          <div class="tech__item"><span>01</span><div><b>Pure reducer</b><p>reduce(state, action) returns the next state; the UI never mutates it.</p></div></div>
+          <div class="tech__item"><span>02</span><div><b>String rendering</b><p>ui.js turns a state into comic panels — no virtual DOM, no framework.</p></div></div>
+          <div class="tech__item"><span>03</span><div><b>Hand-drawn SVG</b><p>Every illustration and icon is a pure function returning SVG markup.</p></div></div>
+          <div class="tech__item"><span>04</span><div><b>Seeded deck</b><p>Same cards for everyone today; pin a seed with <a href="play.html#seed=20261201"><code>#seed=20261201</code></a>.</p></div></div>
+          <div class="tech__item"><span>05</span><div><b>Static files</b><p>ES modules and CSS. No dependencies, no install, no build.</p></div></div>
+          <div class="run"><b>Run it:</b> python -m http.server 8787 --bind 127.0.0.1<br>or <b>npm start</b>, then open http://127.0.0.1:8787/ for this manual<br>and http://127.0.0.1:8787/play.html for the game.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div class="cta__inner">
+        <div>
+          <p class="section__kicker"><b>08</b>Your turn</p>
+          <h2 style="margin-top:12px">The line is cold. Clock in.</h2>
+          <p>
+            Fourteen days, one organ, and a board that will absolutely ask questions. The whole game
+            runs in the browser in about a minute per shift.
+          </p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn btn--ink" href="play.html">Play Pancreas Inc. <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#game">Back to the top</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot__in">
+    <p>Pancreas Inc. · Manual Pancreas Division · A fictional company</p>
+    <nav aria-label="Footer">
+      <a href="play.html">Play</a>
+      <a href="press.html">Press kit</a>
+      <a href="#systems">Systems</a>
+      <a href="#tech">Under the hood</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="module">
+  import { ART, mascot, resIcon, planIcon, deptFace } from './js/art.js';
+
+  const pieces = {
+    hero: mascot('smug'),
+    cake: ART.cake(),
+    folder: ART.folder(),
+    crisisLow: ART.crisis_low(),
+    crisisHigh: ART.crisis_high(),
+  };
+
+  document.querySelectorAll('[data-art]').forEach((el) => {
+    const piece = pieces[el.dataset.art];
+    if (piece) el.innerHTML = piece;
+    el.setAttribute('aria-hidden', 'true');
+  });
+
+  document.querySelectorAll('[data-res]').forEach((el) => {
+    el.innerHTML = resIcon(el.dataset.res);
+    el.setAttribute('aria-hidden', 'true');
+  });
+
+  document.querySelectorAll('[data-plan]').forEach((el) => {
+    el.innerHTML = planIcon(el.dataset.plan);
+    el.setAttribute('aria-hidden', 'true');
+  });
+
+  document.querySelectorAll('[data-face]').forEach((el) => {
+    el.innerHTML = deptFace(el.dataset.face, Number(el.dataset.value) || 50);
+    el.setAttribute('aria-hidden', 'true');
+  });
+
+  /* ------------------------------------------------------------- calculator */
+
+  const num = (id) => Number(document.getElementById(id).value);
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+  const calcPrice = document.getElementById('calcPrice');
+  const calcGrade = document.getElementById('calcGrade');
+
+  function gradeOf(price) {
+    if (price >= 88) return 'S';
+    if (price >= 74) return 'A';
+    if (price >= 60) return 'B';
+    if (price >= 46) return 'C';
+    return 'D';
+  }
+
+  function renderCalculator() {
+    const dept = num('calcDept');
+    const budget = num('calcBudget');
+    const stock = num('calcStock');
+    const cortisol = num('calcCortisol');
+    const days = num('calcDays');
+    const inBand = document.getElementById('calcBand').checked;
+
+    const raw = 26 + (dept - 60) * 1.35 + (inBand ? 7 : 0)
+      + budget * 0.25 + stock * 0.08 - cortisol * 0.4 + days * 0.6;
+    const price = Math.round(clamp(raw, 1, 99));
+
+    document.getElementById('calcDeptOut').textContent = dept;
+    document.getElementById('calcBudgetOut').textContent = budget;
+    document.getElementById('calcStockOut').textContent = stock;
+    document.getElementById('calcCortisolOut').textContent = cortisol;
+    document.getElementById('calcDaysOut').textContent = days;
+    calcPrice.textContent = '€' + price;
+    calcGrade.textContent = 'Grade ' + gradeOf(price);
+  }
+
+  document.querySelector('.calculator__grid')
+    .addEventListener('input', renderCalculator);
+  renderCalculator();
+
+  /* -------------------------------------------------------------- card demo */
+
+  const demoOpts = [...document.querySelectorAll('.demo__opt')];
+  const demoResult = document.getElementById('demoResult');
+  demoOpts.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const bg = 118 + Number(btn.dataset.bg);
+      const mood = clamp(70 + Number(btn.dataset.mood), 0, 100);
+      demoResult.textContent = btn.dataset.result + ' BG ' + bg + ' · Mood ' + mood + '.';
+      demoOpts.forEach((b) => b.removeAttribute('aria-pressed'));
+      btn.setAttribute('aria-pressed', 'true');
+    });
+  });
+</script>
+</body>
+</html>

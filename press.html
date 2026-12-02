@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Press kit for Pancreas Inc., a satirical browser game about running a pancreas by hand. Fact sheet, screenshots, seed links and boilerplate.">
+<meta name="theme-color" content="#fbf8f0">
+<title>Press kit — Pancreas Inc.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffc63c'/%3E%3Cpath d='M12 40c-2-12 6-20 16-17 9 3 13 9 20 13 8 5 5 14-5 11-9-3-15-5-21-3-6 2-9-1-10-4z' fill='%23f2a2b8' stroke='%2314110f' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='29' r='2.6' fill='%2314110f'/%3E%3Ccircle cx='36' cy='26' r='2.6' fill='%2314110f'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/special-elite.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="landing.css">
+<style>
+  .press-hero { padding: clamp(44px, 6vw, 76px) 0 0; }
+  .press-hero h1 {
+    margin-top: 16px; max-width: 18em;
+    font-family: var(--display); font-size: clamp(36px, 5.4vw, 64px);
+    line-height: 1.02; letter-spacing: -.035em; text-wrap: balance;
+  }
+  .press-hero .lede { max-width: 44em; }
+  .press-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+
+  .press-table { margin-top: 24px; overflow: hidden; }
+  .press-row {
+    display: grid; grid-template-columns: minmax(0, .42fr) minmax(0, 1.58fr);
+    gap: 20px; padding: 14px 26px; border-top: 1px solid var(--line-2);
+  }
+  .press-row:first-child { border-top: 0; }
+  .press-row dt {
+    font-family: var(--label); font-size: 9.5px; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--muted); padding-top: 3px;
+  }
+  .press-row dd { margin: 0; font-size: 14px; color: var(--ink); }
+  .press-row dd span { color: var(--muted); }
+
+  .press-list { margin-top: 24px; padding: 10px 26px; }
+  .press-list .tech__item { padding: 16px 0; }
+  .press-list h3 { font-family: var(--ui); font-weight: 700; font-size: 14px; letter-spacing: 0; }
+  .press-list p { margin-top: 3px; font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+
+  .asset-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px; margin-top: 24px;
+  }
+  .asset {
+    margin: 0; overflow: hidden; display: flex; flex-direction: column;
+  }
+  .asset img {
+    display: block; width: 100%; height: auto; aspect-ratio: 16 / 10;
+    object-fit: cover; object-position: top center;
+    border-bottom: 1px solid var(--line); background: var(--bg-2);
+  }
+  .asset--wide img { aspect-ratio: 1200 / 630; }
+  .asset__body { padding: 14px 18px 16px; display: grid; gap: 4px; }
+  .asset__body b { font-size: 13.5px; }
+  .asset__body span {
+    font-family: var(--label); font-size: 9.5px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .asset__body a {
+    justify-self: start; margin-top: 4px;
+    font-family: var(--label); font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold);
+  }
+  .asset__body a:hover { color: var(--ink); border-color: var(--ink); }
+
+  .seed-row { margin-top: 24px; padding: clamp(22px, 3vw, 30px); display: grid; gap: 14px; }
+  .seed-row p { color: var(--ink-2); font-size: 14.5px; }
+  .seed-row__links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .press-note {
+    margin-top: 22px; font-family: var(--label); font-size: 10px;
+    letter-spacing: .08em; line-height: 1.7; color: var(--muted);
+  }
+
+  @media (max-width: 720px) {
+    .press-row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 13px 18px; }
+    .press-list { padding: 6px 18px; }
+    .asset-grid { grid-template-columns: minmax(0, 1fr); }
+    .seed-row__links .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap site-head__in">
+    <a class="wordmark" href="index.html">PANCREAS <em>INC.</em></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="index.html">Manual</a>
+      <a href="press.html" aria-current="page">Press kit</a>
+    </nav>
+    <a class="btn btn--ink btn--sm" href="play.html">Play <span class="head-play__more">the game</span> <span class="btn__arrow" aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="press-hero">
+    <div class="wrap">
+      <p class="eyebrow">Press kit · Manual Pancreas Division</p>
+      <h1>The pancreas is a manager now.</h1>
+      <p class="lede">
+        Pancreas Inc. is a free, browser-based satire about a company whose automated production
+        line has been made redundant, leaving one middle manager — you — to run a human body by
+        hand. It is a resource-management game for people who have sat in a meeting that should
+        have been a card, and for anyone who has ever been told to “just eat something”.
+      </p>
+      <div class="press-hero__actions">
+        <a class="btn btn--ink" href="play.html">Play the game <span class="btn__arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="#assets">Download assets</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="facts">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="section__kicker"><b>01</b>Fact sheet</p>
+          <h2>The short version, for the record.</h2>
+        </div>
+        <p class="section__intro">
+          Everything below is true of the build that is playable today. No embargo, no review
+          keys, no install: the game is the link.
+        </p>
+      </div>
+
+      <dl class="panel press-table">
+        <div class="press-row"><dt>Status</dt><dd>Playable now in the browser · free · no install, no account</dd></div>
+        <div class="press-row"><dt>Genre</dt><dd>Satirical corporate resource management</dd></div>
+        <div class="press-row"><dt>Run length</dt><dd>14 working days · roughly 10–15 minutes per run</dd></div>
+        <div class="press-row"><dt>Platform</dt><dd>Desktop and mobile browsers · static files, no build step</dd></div>
+        <div class="press-row"><dt>Tech</dt><dd>Vanilla JavaScript reducer, string-rendered comic panels, hand-drawn SVG, zero dependencies</dd></div>
+        <div class="press-row"><dt>Upgrades</dt><dd>Five permanent petty-cash purchases, priced in euro (€14–€22)</dd></div>
+        <div class="press-row"><dt>Credits</dt><dd>Game, code and art made as a browser game. Pancreas Inc. is a fictional company.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="different">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="section__kicker"><b>02</b>What makes it different</p>
+          <h2>Not another dashboard with a skin.</h2>
+        </div>
+        <p class="section__intro">
+          The mechanics are small and legible; the fiction does the heavy lifting. Five things a
+          reviewer can point at.
+        </p>
+      </div>
+
+      <div class="panel press-list">
+        <div class="tech__item"><span>01</span><div><h3>The manual-pancreas premise</h3><p>You are not a doctor and not a hero. You are the organ, doing a job the automated line used to do, with four budgets and a board that wants a plaque.</p></div></div>
+        <div class="tech__item"><span>02</span><div><h3>A comic-panel interface, drawn in SVG</h3><p>Every card, gauge, mascot and icon is a pure function returning SVG. No sprite pipeline, no image assets, no framework — the look is the code.</p></div></div>
+        <div class="tech__item"><span>03</span><div><h3>One warning per department</h3><p>The first department to hit zero is pulled back to 8 and spends the quarter's only warning. The second zero ends the run. The board is generous exactly once.</p></div></div>
+        <div class="tech__item"><span>04</span><div><h3>A seeded deck</h3><p>Everyone gets the same cards on the same day, and any run can be pinned with a seed. Two seeded examples are linked below for reviewers in a hurry.</p></div></div>
+        <div class="tech__item"><span>05</span><div><h3>Petty cash in euro</h3><p>Five upgrades (€14–€22) buy permanent changes — a CGM forecast, a faster cortisol clear, an intern who is technically a coffee machine — never points.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="assets">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="section__kicker"><b>03</b>Assets</p>
+          <h2>Screenshots and a share card.</h2>
+        </div>
+        <p class="section__intro">
+          All images are real captures of the game. Reuse them with credit to “Pancreas Inc.”
+          Cropping and annotation are fine; please do not imply the company exists.
+        </p>
+      </div>
+
+      <div class="asset-grid">
+        <figure class="asset asset--wide panel">
+          <img src="assets/og.png" width="1200" height="630" loading="lazy" alt="Share card: cream background, the Pancreas Inc. wordmark, the headline 'The automated line is dead. You are the line now.' and a shift report showing 118 mg/dL, stable.">
+          <figcaption class="asset__body">
+            <b>Share card · 1200 × 630</b>
+            <span>assets/og.png</span>
+            <a href="assets/og.png" download>Download PNG</a>
+          </figcaption>
+        </figure>
+        <figure class="asset panel">
+          <img src="assets/shots/title.jpg" width="985" height="1000" loading="lazy" alt="Title screen: the Pancreas Inc. masthead, the headline 'The automated line is dead. You are the line now.' and a pink pancreas mascot in a tie.">
+          <figcaption class="asset__body">
+            <b>Title screen</b>
+            <span>assets/shots/title.jpg</span>
+            <a href="assets/shots/title.jpg" download>Download JPG</a>
+          </figcaption>
+        </figure>
+        <figure class="asset panel">
+          <img src="assets/shots/board.jpg" width="985" height="1000" loading="lazy" alt="A day in progress: day 1 of 14, share price €54, status stable, production orders and the mascot's speech bubble.">
+          <figcaption class="asset__body">
+            <b>A day on the line · €54</b>
+            <span>assets/shots/board.jpg</span>
+            <a href="assets/shots/board.jpg" download>Download JPG</a>
+          </figcaption>
+        </figure>
+        <figure class="asset panel">
+          <img src="assets/shots/card.jpg" width="985" height="1000" loading="lazy" alt="The Payday at the Bakery card with three priced responses and a mascot speech bubble.">
+          <figcaption class="asset__body">
+            <b>A card · every cost printed</b>
+            <span>assets/shots/card.jpg</span>
+            <a href="assets/shots/card.jpg" download>Download JPG</a>
+          </figcaption>
+        </figure>
+      </div>
+
+      <p class="press-note">
+        Credit line: “Pancreas Inc. — a satirical browser game about running a pancreas by hand.”
+        Screenshots may be cropped; please keep the comic-panel context visible.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="try">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="section__kicker"><b>04</b>Try it in one click</p>
+          <h2>Two runs that skip the queue.</h2>
+        </div>
+        <p class="section__intro">
+          Both links pin a seed and drop straight into the day that matters. Useful when a review
+          deadline is closer than day fourteen.
+        </p>
+      </div>
+
+      <div class="panel seed-row">
+        <p>
+          The first seed lands on day 13 with the quarter already listing. The second arrives on
+          day 14 with glucose at 42 and the deck interrupted by a hypoglycemia emergency. Neither
+          is a scripted cutscene: these are the same systems the game runs every day.
+        </p>
+        <div class="seed-row__links">
+          <a class="btn btn--ghost" href="play.html#seed=20261201">Day 13: the near-collapse <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="play.html#seed=20261203">Day 14: the hypo emergency <span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="section__kicker"><b>05</b>Boilerplate</p>
+          <h2>About Pancreas Inc.</h2>
+        </div>
+        <p class="section__intro">Copy as-is, or shorten to the first two sentences.</p>
+      </div>
+
+      <div class="panel about__text" style="margin-top:24px">
+        <p>
+          Pancreas Inc. is a fictional company and a free browser game about manual organ
+          management. The beta cells have been made redundant; the player is the last pancreas on
+          the line, surviving fourteen working days on four budgets, three departments and a deck
+          of office problems with metabolic consequences. The tone is deadpan corporate satire,
+          played straight: the horror is administrative, the accounting is real, and the only
+          reward for a good quarter is a small plaque.
+        </p>
+        <p>
+          It runs on static files with a pure JavaScript reducer and hand-drawn SVG, with no
+          install, no account and no dependencies. One run takes about ten to fifteen minutes; a
+          new seeded deck arrives every day.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot__in">
+    <p>Pancreas Inc. · Manual Pancreas Division · A fictional company</p>
+    <nav aria-label="Footer">
+      <a href="play.html">Play</a>
+      <a href="index.html">Manual</a>
+      <a href="#assets">Assets</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
